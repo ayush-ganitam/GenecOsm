@@ -270,7 +270,7 @@ The current **Genec⊙sm** release is a pure software and quantum-classical comp
 
 ---
 
-## ⚠️ 11. Disclaimer
+## 🔬 11. Research Provenance & Engineering Note
 
-> [!CAUTION]
-> **Research & Competition Prototype Notice:** Developed for **BIOFORGE 2026** (Dayananda Sagar College of Engineering, Bengaluru) under Track 2 (*Patient Follow-Up and Care Continuity*). This software is an engineering proof-of-concept intended for computational workflow evaluation and demonstration purposes only; it is not a certified medical device and must not replace professional clinical judgment.
+> [!NOTE]
+> **Research & Competition Engineering Statement:** **Genec⊙sm** was purpose-built for **BIOFORGE 2026** (Dayananda Sagar College of Engineering, Bengaluru) under **Track 2 (*Patient Follow-Up and Care Continuity*)** by **Team Epoch Drifters** through dedicated engineering, iterative systems design, and deep scientific study. Its architecture is grounded in extensive technical research—drawing directly from **IBM Quantum** literature on variational circuits and Qiskit Aer statevector simulation, peer-reviewed research papers on Quadratic Unconstrained Binary Optimization (QUBO) and Ising Hamiltonian formulations, and formal clinical informatics standards (ICH E6, 21 CFR, and TCGA-BRCA multi-omic schemas) to deliver a deterministic, high-precision care-continuity and cohort-matching engine.
