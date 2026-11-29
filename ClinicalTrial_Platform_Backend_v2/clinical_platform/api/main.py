@@ -90,34 +90,6 @@ class IoTReading(BaseModel):
     timestamp: Optional[str] = None
 
 # ── Endpoints ──────────────────────────────────────────────────────────────
-@app.get("/")
-def root():
-    return {
-        "platform": "AI-Powered Clinical Trial Optimization Platform",
-        "team": "The Collapse Architects | HACK4SOC 3.0",
-        "version": "2.0.0",
-        "database": "PostgreSQL / SQLite",
-        "status": "ALL SYSTEMS OPERATIONAL",
-        "endpoints": [
-            "GET  /health",
-            "GET  /stats",
-            "GET  /dashboard/metrics",
-            "POST /patients",
-            "POST /load-tcga",
-            "POST /compile",
-            "POST /predict",
-            "POST /optimize-cohort",
-            "POST /match",
-            "POST /full-pipeline",
-            "POST /iot/reading",
-            "GET  /iot/history/{patient_id}",
-            "GET  /trials",
-            "GET  /patients",
-            "GET  /predictions/recent",
-            "GET  /cohorts/recent",
-            "GET  /compiler/history",
-        ]
-    }
 
 @app.get("/health")
 def health():
@@ -599,3 +571,18 @@ def compiler_history(limit: int = 20, db: Session = Depends(get_db)):
 
 if __name__ == "__main__":
     uvicorn.run("api.main:app", host="0.0.0.0", port=8000, reload=False)
+
+import os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+_DIST = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../extracted_frontend/frontend/dist"))
+if os.path.isdir(_DIST):
+    if os.path.isdir(os.path.join(_DIST, "assets")):
+        app.mount("/assets", StaticFiles(directory=os.path.join(_DIST, "assets")), name="assets")
+    @app.get("/{full_path:path}")
+    async def _serve_spa(full_path: str):
+        target = os.path.join(_DIST, full_path)
+        if full_path and os.path.isfile(target):
+            return FileResponse(target)
+        return FileResponse(os.path.join(_DIST, "index.html"))
